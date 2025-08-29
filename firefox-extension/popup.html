@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        width: 350px;
+        padding: 15px;
+        font-family: -apple-system, system-ui, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .inject-btn {
+        background: white;
+        color: #667eea;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .inject-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .inject-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .status {
+        padding: 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .status.success {
+        background: rgba(76, 175, 80, 0.3);
+      }
+
+      .status.error {
+        background: rgba(244, 67, 54, 0.3);
+      }
+
+      .status.processing {
+        background: rgba(255, 193, 7, 0.3);
+      }
+
+      .history {
+        max-height: 200px;
+        overflow-y: auto;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        padding: 10px;
+      }
+
+      .history-item {
+        padding: 5px;
+        margin: 5px 0;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        font-size: 12px;
+      }
+
+      .model-info {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2 style="margin: 0; text-align: center">🧠 Personal LLM Trainer</h2>
+
+      <div class="model-info">
+        <span>Current Model: <strong id="modelVersion">v1.0.0</strong></span>
+        <span>Accuracy: <strong id="modelAccuracy">92%</strong></span>
+      </div>
+
+      <button id="injectBtn" class="inject-btn">📥 Inject Page Content</button>
+
+      <div id="status" class="status" style="display: none"></div>
+
+      <div class="history">
+        <h4 style="margin: 0 0 10px 0">Recent Injections</h4>
+        <div id="historyList"></div>
+      </div>
+
+      <button
+        id="rollbackBtn"
+        style="
+          background: rgba(255, 255, 255, 0.2);
+          border: 1px solid white;
+          padding: 8px;
+          border-radius: 6px;
+          color: white;
+          cursor: pointer;
+        "
+      >
+        ↩️ Rollback to Previous Model
+      </button>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
